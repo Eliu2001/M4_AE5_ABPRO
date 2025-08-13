@@ -11,7 +11,7 @@ async function buscarLibrosPorAutor() {
     }
     resultadosDiv.innerHTML = `<p> Buscando libros de ${autor}... </p>`;
     try {
-        const url = `https://openlibrary.org/search.json?author=${encodeURIComponent(autor)}`;
+        const url = `https://openlibrary.org/search.json?author=${encodeURIComponent(autor)}&limit=10`;
         const respuesta = await fetch(url);
         if (!respuesta.ok) {
             throw new Error("Error al buscar los libros");
